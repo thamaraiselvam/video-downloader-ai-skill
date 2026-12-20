@@ -2,6 +2,8 @@
 
 # video-downloader
 
+**Website: https://thamaraiselvam.github.io/video-downloader/**
+
 An installable, agent-agnostic skill/prompt that makes an AI coding agent download videos and related material from **any web page** - a single video, several videos on a page, a playlist, a channel, a course or a library - that you are entitled to access. It verifies everything and writes a full report.
 
 ## 1. Install (one prompt)

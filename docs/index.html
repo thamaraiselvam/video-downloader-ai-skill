@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>video-downloader: any video, any web page</title>
+<meta name="description" content="An installable skill for any AI CLI agent. Download one video, a playlist or a whole course from any web page, even with no download button. Verified, with a full report.">
+<meta name="theme-color" content="#0e0f11">
+<link rel="canonical" href="https://thamaraiselvam.github.io/video-downloader/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="video-downloader">
+<meta property="og:title" content="video-downloader: any video, any web page">
+<meta property="og:description" content="One prompt installs it in any AI CLI agent. Downloads videos, PDFs and docs from any page, verifies them, and writes a report.">
+<meta property="og:image" content="https://thamaraiselvam.github.io/video-downloader/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="site-nav">
+    <a class="brand" href="#top"><img src="favicon.svg" alt="">video-downloader</a>
+    <div class="links">
+      <a href="#how">How it works</a>
+      <a href="#methods">Methods</a>
+      <a href="#demo">Demo</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="right">
+      <a href="https://github.com/thamaraiselvam/video-downloader">GitHub</a>
+      <a class="pill" href="#install">Install</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="top">
+    <div>
+      <div class="eyebrow mono"><i></i>skill for any AI CLI agent</div>
+      <h1>Any video.<br>Any web page.<br><em>No button needed.</em></h1>
+      <p class="lede">Point your agent at a page. It finds every video, PDF and document, downloads them, checks each file, and hands you a report. One video, a playlist or a whole course.</p>
+      <div class="cta">
+        <a class="pill big" href="#install">Install in one prompt</a>
+      </div>
+    </div>
+    <div class="wall" id="wall" aria-hidden="true"></div>
+  </header>
+
+  <section id="install">
+    <div class="kicker mono">01 / install</div>
+    <h2>Paste one prompt. Your agent does the rest.</h2>
+    <p class="sub">It detects whether it is Copilot CLI, Claude Code, Gemini CLI, Codex or Cursor, picks the right folder, installs, and checks dependencies.</p>
+    <div class="compact" style="margin-top:36px" data-install>
+      <div class="tabs">
+        <button class="on" data-tab="prompt">Prompt</button>
+        <button data-tab="manual">Manual</button>
+        <button data-tab="cli">CLI</button>
+      </div>
+      <div class="line" data-pane="prompt"><code class="mono">Install the video-downloader skill. Read https://raw.githubusercontent.com/thamaraiselvam/video-downloader/main/INSTALL.md and follow it for this agent.</code><button class="copy">Copy</button></div>
+      <div class="line" data-pane="manual" hidden><code class="mono">git clone https://github.com/thamaraiselvam/video-downloader.git ~/.agents/skills/video-downloader</code><button class="copy">Copy</button></div>
+      <div class="line" data-pane="cli" hidden><code class="mono">python3 scripts/webdl.py init --name "My Videos"</code><button class="copy">Copy</button></div>
+      <div class="under">
+        <span>Needs <span class="mono">python3</span>. Works best with <span class="mono">yt-dlp</span> and <span class="mono">ffmpeg</span>.</span>
+        <span>Then just ask: <span class="mono">Download every video on this page: &lt;URL&gt;</span></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="kicker mono">02 / how it works</div>
+    <h2>Five steps, all verified on disk.</h2>
+    <p class="sub">Everything runs from a manifest, so it is resumable and the report is built from what actually exists.</p>
+    <div class="grid">
+      <div class="card"><div class="n mono">01</div><h3>Enumerate once</h3><p>Walks every section and page, saves the list, then works from disk. Few requests to the site.</p></div>
+      <div class="card"><div class="n mono">02</div><h3>Pick the cheapest method</h3><p>Tries <code>yt-dlp</code> first, then embeds, page source, and stream capture. See the ladder below.</p></div>
+      <div class="card"><div class="n mono">03</div><h3>Download politely</h3><p>Sequential, with pauses. If the site blocks or rate-limits, it stops and tells you.</p></div>
+      <div class="card"><div class="n mono">04</div><h3>Verify every file</h3><p>ffprobe checks audio and video streams and duration. PDFs must start with <code>%PDF</code>. No partial leftovers.</p></div>
+      <div class="card"><div class="n mono">05</div><h3>Write the report</h3><p>Found, downloaded, verified, failed. Total duration and size. An honest "not captured" list.</p></div>
+      <div class="card"><div class="n mono">+</div><h3>Your folder</h3><p>Defaults to <code>~/Downloads/&lt;Name&gt;</code>. A single video lands directly in it. Courses get numbered section folders.</p></div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="kicker mono">03 / methods</div>
+    <h2>Works even when there is no download button.</h2>
+    <p class="sub">The agent climbs this ladder and stops at the first rung that works.</p>
+    <div class="ladder">
+      <div class="rung"><span class="i mono">1</span><b>Public or supported link</b><span><code class="mono">yt-dlp &lt;url&gt;</code> straight away.</span></div>
+      <div class="rung"><span class="i mono">2</span><b>Needs your login</b><span>Uses your own browser session via cookies. It never asks for passwords.</span></div>
+      <div class="rung"><span class="i mono">3</span><b>Embedded player</b><span>Reads the iframe or video source and passes the right Referer.</span></div>
+      <div class="rung"><span class="i mono">4</span><b>Hidden in page data</b><span>Finds <code class="mono">.m3u8</code>, <code class="mono">.mpd</code> and <code class="mono">.mp4</code> in the source and JSON.</span></div>
+      <div class="rung"><span class="i mono">5</span><b>Stream capture</b><span>Records the manifest the player itself requests, then downloads it immediately before the signed URL expires.</span></div>
+      <div class="rung"><span class="i mono">6</span><b>PDFs, docs, quizzes</b><span>Decodes embedded PDF viewers, exports cloud docs as PDF, screenshots interactive pages into a PDF.</span></div>
+      <div class="rung"><span class="i mono">7</span><b>DRM-protected</b><span>Reported as "not capturable". It does not try to bypass protection.</span></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <div class="kicker mono">04 / demo</div>
+    <h2>What a session looks like.</h2>
+    <div class="term">
+      <div class="bar"><i></i><i></i><i></i></div>
+<pre class="mono"><span class="p">&#10095;</span> Download every video on this page
+<span class="d">&#9679; finding videos, PDFs, docs, links...</span>
+<span class="d">&#9679; no download button: capturing the stream</span>
+<span class="g">&#10003;</span> 12 videos downloaded
+<span class="g">&#10003;</span> 12 videos verified (audio + video)
+<span class="g">&#10003;</span> REPORT.md written to ~/Downloads/My Videos</pre>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="kicker mono">05 / faq</div>
+    <h2>Questions.</h2>
+    <div class="faq">
+      <details><summary>Which agents does it work with?</summary><p>Any agent that can run shell commands: GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor and more. For chat UIs without tools, paste the prompt file as your first message.</p></details>
+      <details><summary>Is it only for courses?</summary><p>No. It handles a single video, several videos on one page, a playlist, a channel, a course or a whole library. Sections are only used when the source has them.</p></details>
+      <details><summary>Does it bypass DRM or paywalls?</summary><p>No. It only saves content you are entitled to access, using your own logged-in session. DRM-protected items are reported as not capturable.</p></details>
+      <details><summary>What if the site blocks me?</summary><p>It stops immediately, tells you, and waits. Downloads are sequential with pauses to avoid triggering blocks.</p></details>
+      <details><summary>Where do files go?</summary><p>By default <span class="mono">~/Downloads/&lt;Name&gt;/</span>. You can pass any folder. The report is saved alongside as <span class="mono">REPORT.md</span>.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <h2>Install it in ten seconds.</h2>
+    <div class="compact" data-install>
+      <div class="line"><code class="mono">Install the video-downloader skill. Read https://raw.githubusercontent.com/thamaraiselvam/video-downloader/main/INSTALL.md and follow it for this agent.</code><button class="copy">Copy</button></div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="me"><img src="favicon.svg" alt=""><b>video-downloader</b><span>MIT licensed. Use only for content you are entitled to save.</span></div>
+    <div><h4>Project</h4><ul><li><a href="https://github.com/thamaraiselvam/video-downloader">GitHub</a></li><li><a href="https://github.com/thamaraiselvam/video-downloader/issues">Issues</a></li><li><a href="https://github.com/thamaraiselvam/video-downloader/blob/main/LICENSE">License</a></li></ul></div>
+    <div><h4>Docs</h4><ul><li><a href="https://github.com/thamaraiselvam/video-downloader/blob/main/INSTALL.md">Install guide</a></li><li><a href="https://github.com/thamaraiselvam/video-downloader/blob/main/references/strategies.md">Methods</a></li><li><a href="https://github.com/thamaraiselvam/video-downloader/blob/main/SKILL.md">SKILL.md</a></li></ul></div>
+    <div><h4>Agents</h4><ul><li>Copilot CLI</li><li>Claude Code</li><li>Gemini CLI</li><li>Codex</li></ul></div>
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
