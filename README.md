@@ -9,7 +9,15 @@ An installable, agent-agnostic skill/prompt that makes an AI coding agent downlo
 
 > Use only for content you own or are licensed/permitted to save. It does not and will not bypass DRM, paywalls or logins. Respect each site's terms.
 
-## Install
+## Install (one prompt)
+
+Paste this into your AI agent (Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor...). It figures out where and how to install itself:
+
+```
+Install the video-downloader skill. Read https://raw.githubusercontent.com/thamaraiselvam/video-downloader/main/INSTALL.md and follow it for this agent.
+```
+
+## Install (manual)
 
 Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
 
