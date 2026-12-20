@@ -22,7 +22,7 @@ Goal: get a URL (or bytes) that `webdl.py download` or a CLI tool can fetch. Try
 ```python
 cdp("Network.enable")
 drain_events()                      # clear
-goto_url(embed_or_lecture_url)      # player starts and requests its manifest
+goto_url(embed_or_page_url)      # player starts and requests its manifest
 time.sleep(3)
 urls = [e["params"]["request"]["url"] for e in drain_events()
         if e.get("method") == "Network.requestWillBeSent"]
@@ -48,9 +48,9 @@ ffprobe -v error -show_format '<url>'     # does the stream open?
 | Embedded PDF viewer (`<embed>`, `<iframe src=viewer?file=...>`) | Decode the real file URL from the viewer's `file=` query parameter (URL-decode) and download that. |
 | "Attachment" link | Download, then check magic bytes: `%PDF` = PDF; `<!DOCTYPE`/`<html` = it was just a link or login page - delete it and treat as an external link. |
 | Cloud document link | Use the provider's export-as-PDF URL (e.g. `.../d/<id>/export?format=pdf`), `--kind doc`. Private docs require the user's session. |
-| Web page / article / lecture text | Save visible text to `.txt` (title, source URL, body, links). For layout-sensitive pages, print to PDF via the browser (`Page.printToPDF`). |
+| Web page / article / page text | Save visible text to `.txt` (title, source URL, body, links). For layout-sensitive pages, print to PDF via the browser (`Page.printToPDF`). |
 | Slides / images only | Download each image; combine to PDF (Pillow `save(..., save_all=True)` or `img2pdf`). |
-| External link (non-downloadable site) | Do not fetch; list it in the lecture txt and `External Links.txt` as `Title: URL`. If it is a public video, download as video. |
+| External link (non-downloadable site) | Do not fetch; list it in the item txt and `External Links.txt` as `Title: URL`. If it is a public video, download as video. |
 
 ## Interactive content (quizzes, exercises)
 

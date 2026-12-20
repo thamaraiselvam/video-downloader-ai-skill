@@ -49,6 +49,8 @@ def save(out, m):
 
 
 def section_dir(m, section):
+    if not section:
+        return ""  # single video / flat list: no section folder
     secs = m.setdefault("sections", [])
     if section not in secs:
         secs.append(section)
@@ -315,8 +317,8 @@ def main():
     s.set_defaults(f=cmd_init)
     s = sp.add_parser("add", help="register one item")
     s.add_argument("--out", required=True)
-    s.add_argument("--section", required=True, help='e.g. "1. Introduction"')
-    s.add_argument("--title", required=True, help='e.g. "1.1 Welcome"')
+    s.add_argument("--section", default="", help='optional grouping, e.g. "1. Introduction"; omit for a single video or flat list')
+    s.add_argument("--title", required=True, help='e.g. "1.1 Welcome" or the video title')
     s.add_argument("--kind", required=True, choices=KINDS)
     s.add_argument("--url", default="")
     s.add_argument("--referer")

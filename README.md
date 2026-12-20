@@ -1,11 +1,11 @@
 # video-downloader
 
-An installable, agent-agnostic skill/prompt that makes an AI coding agent download **all** the material (videos, PDFs, documents, text, external links) from a course, playlist or content library you are entitled to access - then verify it and write a full report.
+An installable, agent-agnostic skill/prompt that makes an AI coding agent download **all** the material (videos, PDFs, documents, text, external links) from **any web page** - a single video, several videos on a page, a playlist, a channel, a course or a library - that you are entitled to access - then verify it and write a full report.
 
 - Works with GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run shell commands.
 - Includes a small dependency-free CLI (`scripts/webdl.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
 - Covers many acquisition methods, including pages **with no download button** (player embeds, HLS/DASH manifest capture, referer/signed-URL handling, embedded PDF viewers, cloud-doc export, quiz screenshots).
-- Output defaults to `~/Downloads/<Course Name>/`; you can choose another folder.
+- Output defaults to `~/Downloads/<Name>/`; you can choose another folder.
 
 > Use only for content you own or are licensed/permitted to save. It does not and will not bypass DRM, paywalls or logins. Respect each site's terms.
 
@@ -39,6 +39,12 @@ Pick one:
 Just ask:
 
 ```
+Download the video on this page: <URL>
+```
+```
+Download every video on this page: <URL>
+```
+```
 Download this course: <URL>
 ```
 ```
@@ -51,13 +57,13 @@ Archive this playlist <URL>, videos only, 720p max
 I'm logged in in Chrome. Grab all materials from <URL> (videos, PDFs, docs), verify them, and give me a full report.
 ```
 
-If you don't give an output folder, the agent uses `~/Downloads/<Course Name>/` and tells you.
+If you don't give an output folder, the agent uses `~/Downloads/<Name>/` and tells you.
 
 ### CLI directly
 
 ```bash
 S=scripts/webdl.py
-OUT=$(python3 $S init --name "My Course")                      # ~/Downloads/My Course
+OUT=$(python3 $S init --name "My Videos")                       # ~/Downloads/My Videos
 python3 $S add --out "$OUT" --section "1. Intro" --title "1.1 Welcome" --kind video --url <video-or-embed-url> --referer <page-url> --minutes 5
 python3 $S add --out "$OUT" --section "1. Intro" --title "1.2 Slides"  --kind pdf   --url <pdf-url>
 python3 $S add --out "$OUT" --section "1. Intro" --title "1.3 Reading" --kind doc   --url <cloud-doc-url>
