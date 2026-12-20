@@ -2,16 +2,9 @@
 
 # video-downloader
 
-An installable, agent-agnostic skill/prompt that makes an AI coding agent download **all** the material (videos, PDFs, documents, text, external links) from **any web page** - a single video, several videos on a page, a playlist, a channel, a course or a library - that you are entitled to access - then verify it and write a full report.
+An installable, agent-agnostic skill/prompt that makes an AI coding agent download videos and related material from **any web page** - a single video, several videos on a page, a playlist, a channel, a course or a library - that you are entitled to access. It verifies everything and writes a full report.
 
-- Works with GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run shell commands.
-- Includes a small dependency-free CLI (`scripts/webdl.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
-- Covers many acquisition methods, including pages **with no download button** (player embeds, HLS/DASH manifest capture, referer/signed-URL handling, embedded PDF viewers, cloud-doc export, quiz screenshots).
-- Output defaults to `~/Downloads/<Name>/`; you can choose another folder.
-
-> Use only for content you own or are licensed/permitted to save. It does not and will not bypass DRM, paywalls or logins. Respect each site's terms.
-
-## Install (one prompt)
+## 1. Install (one prompt)
 
 Paste this into your AI agent (Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor...). It figures out where and how to install itself:
 
@@ -19,7 +12,27 @@ Paste this into your AI agent (Copilot CLI, Claude Code, Gemini CLI, Codex, Curs
 Install the video-downloader skill. Read https://raw.githubusercontent.com/thamaraiselvam/video-downloader/main/INSTALL.md and follow it for this agent.
 ```
 
-## Install (manual)
+Then just ask, e.g. `Download every video on this page: <URL>`.
+
+> Use only for content you own or are licensed/permitted to save. It does not and will not bypass DRM, paywalls or logins. Respect each site's terms.
+
+## 2. How it works
+
+- Works with GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run shell commands.
+- Downloads **all** the material on the page: videos, PDFs, documents, text and external links.
+- Includes a small dependency-free CLI (`scripts/webdl.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
+- Covers many acquisition methods, including pages **with no download button** (player embeds, HLS/DASH manifest capture, referer/signed-URL handling, embedded PDF viewers, cloud-doc export, quiz screenshots).
+- Output defaults to `~/Downloads/<Name>/`; you can choose another folder.
+
+What the agent does:
+
+1. Enumerates every section/item once and saves it.
+2. Picks the cheapest working acquisition method per item (see [`references/strategies.md`](references/strategies.md)).
+3. Downloads sequentially and politely; stops if blocked.
+4. Verifies (ffprobe streams + duration, PDF signature, leftovers, count vs source).
+5. Writes `REPORT.md`: found / downloaded / verified / failed, durations, sizes, and a "Not captured" list.
+
+## 3. Install (manual)
 
 Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
 
@@ -36,7 +49,7 @@ Pick one:
 | **Codex / AGENTS.md agents** | append `prompts/video-downloader.prompt.md` to `AGENTS.md` |
 | **ChatGPT / any chat UI** | paste `prompts/video-downloader.prompt.md` as the first message (works best with a shell/browser tool) |
 
-## Use
+## 4. Use
 
 Just ask:
 
@@ -76,15 +89,7 @@ python3 $S verify   --out "$OUT"
 python3 $S report   --out "$OUT"                                # -> REPORT.md
 ```
 
-## What the agent does
-
-1. Enumerates every section/item once and saves it.
-2. Picks the cheapest working acquisition method per item (see [`references/strategies.md`](references/strategies.md)).
-3. Downloads sequentially and politely; stops if blocked.
-4. Verifies (ffprobe streams + duration, PDF signature, leftovers, count vs source).
-5. Writes `REPORT.md`: found / downloaded / verified / failed, durations, sizes, and a "Not captured" list.
-
-## Layout
+## 5. Layout
 
 ```
 SKILL.md                  skill entry point
