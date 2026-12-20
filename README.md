@@ -14,7 +14,7 @@ An installable, agent-agnostic skill/prompt that makes an AI coding agent downlo
 Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
 
 ```bash
-git clone https://github.com/<you>/media-grab-skill.git
+git clone https://github.com/thamaraiselvam/media-grab-skill.git
 ```
 
 Pick one:
