@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/cover.png" alt="video-downloader: download any video from any web page" width="100%"></p>
+
 # video-downloader
 
 An installable, agent-agnostic skill/prompt that makes an AI coding agent download **all** the material (videos, PDFs, documents, text, external links) from **any web page** - a single video, several videos on a page, a playlist, a channel, a course or a library - that you are entitled to access - then verify it and write a full report.

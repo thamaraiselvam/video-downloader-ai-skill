@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640" role="img" aria-label="video-downloader: download any video from any web page">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <circle cx="1120" cy="90" r="220" fill="#a78bfa" opacity="0.10"/>
+  <circle cx="140" cy="560" r="180" fill="#22d3ee" opacity="0.10"/>
+
+  <!-- browser window -->
+  <g transform="translate(90,150)">
+    <rect width="470" height="340" rx="22" fill="#111827" stroke="#334155" stroke-width="3"/>
+    <rect width="470" height="54" rx="22" fill="#1f2937"/>
+    <rect y="30" width="470" height="24" fill="#1f2937"/>
+    <circle cx="30" cy="27" r="7" fill="#f87171"/>
+    <circle cx="54" cy="27" r="7" fill="#fbbf24"/>
+    <circle cx="78" cy="27" r="7" fill="#34d399"/>
+    <rect x="110" y="14" width="330" height="26" rx="13" fill="#0b1220"/>
+    <text x="128" y="33" font-family="Menlo,Consolas,monospace" font-size="14" fill="#64748b">https://any-web-page.example/watch</text>
+    <rect x="30" y="80" width="410" height="200" rx="12" fill="#0b1220" stroke="#334155" stroke-width="2"/>
+    <circle cx="235" cy="180" r="42" fill="url(#accent)"/>
+    <path d="M222 158 L222 202 L256 180 Z" fill="#0f172a"/>
+    <rect x="30" y="298" width="410" height="8" rx="4" fill="#1f2937"/>
+    <rect x="30" y="298" width="190" height="8" rx="4" fill="url(#accent)"/>
+  </g>
+
+  <!-- arrow -->
+  <g transform="translate(585,290)" fill="none" stroke="url(#accent)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 30 H90"/>
+    <path d="M62 0 L92 30 L62 60"/>
+  </g>
+
+  <!-- output files -->
+  <g transform="translate(710,170)" font-family="Menlo,Consolas,monospace" font-size="20">
+    <rect width="480" height="62" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+    <text x="24" y="39" fill="#22d3ee">&#9654;  lesson-01.mp4</text>
+    <text x="335" y="39" fill="#34d399">&#10003; verified</text>
+    <g transform="translate(0,82)">
+      <rect width="480" height="62" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+      <text x="24" y="39" fill="#a78bfa">&#9636;  handout.pdf</text>
+      <text x="335" y="39" fill="#34d399">&#10003; verified</text>
+    </g>
+    <g transform="translate(0,164)">
+      <rect width="480" height="62" rx="14" fill="#111827" stroke="#334155" stroke-width="2"/>
+      <text x="24" y="39" fill="#fbbf24">&#9776;  REPORT.md</text>
+      <text x="295" y="39" fill="#94a3b8">found = saved</text>
+    </g>
+  </g>
+
+  <!-- title -->
+  <text x="90" y="95" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="58" font-weight="800" fill="#f8fafc">video-downloader</text>
+  <text x="90" y="560" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="32" font-weight="600" fill="url(#accent)">Download any video from any web page.</text>
+  <text x="90" y="602" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="22" fill="#94a3b8">One video, a playlist or a whole course. Even with no download button. For any AI CLI agent.</text>
+</svg>
