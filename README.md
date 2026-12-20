@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/cover.png" alt="video-downloader: download any video from any web page" width="100%"></p>
+<p align="center"><img src="assets/cover-minimal.png" alt="video-downloader: download any video from any web page" width="100%"></p>
 
 # video-downloader
 
