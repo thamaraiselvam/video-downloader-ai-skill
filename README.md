@@ -51,6 +51,8 @@ Pick one:
 
 ## 4. Use
 
+<p align="center"><img src="assets/usage-terminal.png" alt="Example agent session: download, verify and report" width="100%"></p>
+
 Just ask:
 
 ```
