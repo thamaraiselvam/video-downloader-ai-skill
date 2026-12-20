@@ -4,7 +4,7 @@
 
 **Website: https://thamaraiselvam.github.io/video-downloader/**
 
-An installable, agent-agnostic skill/prompt that makes an AI coding agent download videos and related material from **any web page** - a single video, several videos on a page, a playlist, a channel, a course or a library - that you are entitled to access. It verifies everything and writes a full report.
+An installable, agent-agnostic skill/prompt that makes an AI coding agent download videos and related material from **any web page** - a single video, several videos on a page, a playlist or a channel - that you are entitled to access. It verifies everything and writes a full report.
 
 ## 1. Install (one prompt)
 
@@ -64,10 +64,10 @@ Download the video on this page: <URL>
 Download every video on this page: <URL>
 ```
 ```
-Download this course: <URL>
+Download all videos and PDFs from this page: <URL>
 ```
 ```
-Save every PDF and video from <URL> to ~/Courses/MyCourse
+Save every PDF and video from <URL> to ~/Videos/MyFolder
 ```
 ```
 Archive this playlist <URL>, videos only, 720p max

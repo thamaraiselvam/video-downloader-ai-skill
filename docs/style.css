@@ -42,21 +42,36 @@ h1 em{font-style:normal;color:var(--amber)}
 .under a{color:var(--mute);border-bottom:1px solid #33363c}
 .under a:hover{color:var(--fg);border-color:var(--mute)}
 
-/* tile wall */
-.wall{position:relative;height:560px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:hidden;-webkit-mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(to bottom,transparent,#000 14%,#000 86%,transparent)}
-.col{display:flex;flex-direction:column;animation:up var(--d,60s) linear infinite}
-.col.down{animation-name:down}
-@keyframes up{to{transform:translateY(-50%)}}
-@keyframes down{from{transform:translateY(-50%)}to{transform:translateY(0)}}
-.tile{flex:none;margin-bottom:14px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:16px;display:grid;gap:12px}
-.tile .src{white-space:nowrap;gap:8px;display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--dim)}
-.tile .chip{font-size:12px;color:var(--amber);border:1px solid #3a2a14;background:#1a140b;border-radius:999px;padding:2px 9px}
-.tile .url{font-size:13px;color:#d6d8dd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tile .bar{height:5px;border-radius:3px;background:#1d1f23;overflow:hidden}
-.tile .bar b{display:block;height:100%;background:var(--amber);border-radius:3px}
-.tile .out{display:flex;justify-content:space-between;font-size:12.5px;color:var(--mute)}
-.tile .out .ok{color:#5fcf80}
-@media (prefers-reduced-motion:reduce){.col{animation:none}}
+/* hero panel */
+.panel-wrap{display:flex;align-items:center;justify-content:center;min-height:460px}
+.panel{width:100%;max-width:560px;border:1px solid var(--line);border-radius:16px;background:#0b0c0e;box-shadow:0 40px 120px -40px rgba(232,145,42,.18);overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font-size:12px;color:var(--dim)}
+.ph i{width:11px;height:11px;border-radius:50%;background:#2a2d33}
+.ph span{margin-left:10px}
+.pb{padding:22px 22px 24px;display:grid;gap:20px}
+.msg{font-size:15px;color:var(--fg);background:#15171a;border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.p{color:var(--amber)}
+.steps{list-style:none;display:grid;gap:11px;font-size:13.5px;color:var(--mute)}
+.steps li::before{content:"\2713";color:#5fcf80;margin-right:10px}
+.files{display:grid;gap:8px;font-size:13.5px}
+.files div{display:flex;justify-content:space-between;padding:10px 14px;border:1px solid var(--line);border-radius:9px;background:#101113;color:#d6d8dd}
+.files b{color:#5fcf80;font-weight:500}
+.ok{color:#5fcf80}
+.ba{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:14px;padding:22px}
+.bcard{display:grid;gap:14px}
+.blabel{font-size:12px;color:var(--dim)}
+.player{aspect-ratio:16/10;border-radius:12px;border:1px solid var(--line);background:#101113;display:grid;place-items:center}
+.play{width:0;height:0;border-left:26px solid var(--amber);border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:8px}
+.nobtn{display:flex;justify-content:space-between;font-size:12.5px;color:var(--dim);border:1px dashed #2b2e33;border-radius:9px;padding:9px 12px}
+.arrow{font-size:28px;color:var(--amber)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stats div{border:1px solid var(--line);border-radius:12px;background:#101113;padding:16px;display:grid;gap:6px}
+.stats b{font-size:34px;font-weight:600;letter-spacing:-.03em}
+.stats span{font-size:12px;color:var(--dim)}
+.rows{display:grid;font-size:13.5px}
+.rows div{display:flex;justify-content:space-between;padding:12px 2px;border-top:1px solid var(--line);color:var(--mute)}
+.rows div span:last-child{color:#d6d8dd}
+.rows div span.ok{color:#5fcf80}
 
 /* sections */
 section{padding-top:120px}
@@ -106,7 +121,7 @@ details p{margin-top:12px;max-width:720px;color:var(--mute);line-height:1.6;font
 
 @media(max-width:960px){
   .hero{grid-template-columns:1fr;min-height:0}
-  .wall{height:420px}
+  .panel-wrap{min-height:0}
   .grid{grid-template-columns:1fr}
   .rung{grid-template-columns:36px 1fr}
   .rung span{grid-column:2}

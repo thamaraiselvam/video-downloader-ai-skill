@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>video-downloader: any video, any web page</title>
-<meta name="description" content="An installable skill for any AI CLI agent. Download one video, a playlist or a whole course from any web page, even with no download button. Verified, with a full report.">
+<meta name="description" content="An installable skill for any AI CLI agent. Download one video or many from any web page, even with no download button. Verified, with a full report.">
 <meta name="theme-color" content="#0e0f11">
 <link rel="canonical" href="https://thamaraiselvam.github.io/video-downloader/">
 <meta property="og:type" content="website">
@@ -39,12 +39,66 @@
     <div>
       <div class="eyebrow mono"><i></i>skill for any AI CLI agent</div>
       <h1>Any video.<br>Any web page.<br><em>No button needed.</em></h1>
-      <p class="lede">Point your agent at a page. It finds every video, PDF and document, downloads them, checks each file, and hands you a report. One video, a playlist or a whole course.</p>
+      <p class="lede">Point your agent at a page. It finds every video, PDF and document, downloads them, checks each file, and hands you a report. One video, or every video on the page.</p>
       <div class="cta">
         <a class="pill big" href="#install">Install in one prompt</a>
       </div>
     </div>
-    <div class="wall" id="wall" aria-hidden="true"></div>
+    <div class="panel-wrap">
+      <div class="panel" data-hero="a">
+        <div class="ph mono"><i></i><i></i><i></i><span>agent session</span></div>
+        <div class="pb">
+          <div class="msg mono"><span class="p">&#10095;</span> Download every video on this page</div>
+          <ul class="steps mono">
+            <li class="done">Found 12 videos, 4 PDFs, 3 docs</li>
+            <li class="done">No download button: captured the stream</li>
+            <li class="done">Downloaded 19 of 19 files</li>
+            <li class="done">Verified audio, video, duration, PDFs</li>
+          </ul>
+          <div class="files mono">
+            <div><span>video-01.mp4</span><b>&#10003;</b></div>
+            <div><span>video-02.mp4</span><b>&#10003;</b></div>
+            <div><span>handout.pdf</span><b>&#10003;</b></div>
+            <div><span>REPORT.md</span><b>&#10003;</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-hero="b" hidden>
+        <div class="ba">
+          <div class="bcard">
+            <div class="blabel mono">The page</div>
+            <div class="player"><div class="play"></div></div>
+            <div class="nobtn mono"><s>Download</s><span>no button</span></div>
+          </div>
+          <div class="arrow">&#8594;</div>
+          <div class="bcard">
+            <div class="blabel mono">Your folder</div>
+            <div class="files mono">
+              <div><span>video-01.mp4</span><b>&#10003;</b></div>
+              <div><span>video-02.mp4</span><b>&#10003;</b></div>
+              <div><span>slides.pdf</span><b>&#10003;</b></div>
+              <div><span>REPORT.md</span><b>&#10003;</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="panel" data-hero="c" hidden>
+        <div class="ph mono"><i></i><i></i><i></i><span>REPORT.md</span></div>
+        <div class="pb">
+          <div class="stats">
+            <div><b>12</b><span class="mono">videos found</span></div>
+            <div><b>12</b><span class="mono">downloaded</span></div>
+            <div><b class="ok">12</b><span class="mono">verified</span></div>
+          </div>
+          <div class="rows mono">
+            <div><span>PDFs</span><span>4 / 4 verified</span></div>
+            <div><span>Total duration</span><span>2.4 h</span></div>
+            <div><span>Size on disk</span><span>3.1 GB</span></div>
+            <div><span>Not captured</span><span class="ok">none</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
   </header>
 
   <section id="install">
@@ -77,7 +131,7 @@
       <div class="card"><div class="n mono">03</div><h3>Download politely</h3><p>Sequential, with pauses. If the site blocks or rate-limits, it stops and tells you.</p></div>
       <div class="card"><div class="n mono">04</div><h3>Verify every file</h3><p>ffprobe checks audio and video streams and duration. PDFs must start with <code>%PDF</code>. No partial leftovers.</p></div>
       <div class="card"><div class="n mono">05</div><h3>Write the report</h3><p>Found, downloaded, verified, failed. Total duration and size. An honest "not captured" list.</p></div>
-      <div class="card"><div class="n mono">+</div><h3>Your folder</h3><p>Defaults to <code>~/Downloads/&lt;Name&gt;</code>. A single video lands directly in it. Courses get numbered section folders.</p></div>
+      <div class="card"><div class="n mono">+</div><h3>Your folder</h3><p>Defaults to <code>~/Downloads/&lt;Name&gt;</code>. A single video lands directly in it. Multi-part pages get numbered section folders.</p></div>
     </div>
   </section>
 
@@ -115,7 +169,7 @@
     <h2>Questions.</h2>
     <div class="faq">
       <details><summary>Which agents does it work with?</summary><p>Any agent that can run shell commands: GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor and more. For chat UIs without tools, paste the prompt file as your first message.</p></details>
-      <details><summary>Is it only for courses?</summary><p>No. It handles a single video, several videos on one page, a playlist, a channel, a course or a whole library. Sections are only used when the source has them.</p></details>
+      <details><summary>What can I point it at?</summary><p>Any web page with video: a single video, several videos on one page, a playlist or a channel. It also saves the PDFs, documents and links on the page.</p></details>
       <details><summary>Does it bypass DRM or paywalls?</summary><p>No. It only saves content you are entitled to access, using your own logged-in session. DRM-protected items are reported as not capturable.</p></details>
       <details><summary>What if the site blocks me?</summary><p>It stops immediately, tells you, and waits. Downloads are sequential with pauses to avoid triggering blocks.</p></details>
       <details><summary>Where do files go?</summary><p>By default <span class="mono">~/Downloads/&lt;Name&gt;/</span>. You can pass any folder. The report is saved alongside as <span class="mono">REPORT.md</span>.</p></details>
