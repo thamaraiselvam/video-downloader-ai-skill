@@ -1,9 +1,9 @@
 ---
-name: download-any-video-from-web-page
+name: video-downloader
 description: Download all videos, PDFs, documents, text and external links from a course, playlist, lecture series or content library the user is entitled to access, then verify everything and write a full report. Use when the user asks to download/save/archive videos or learning material (including pages with no download button) into organised folders.
 ---
 
-# download-any-video-from-web-page
+# video-downloader
 
 Archive content the **user is entitled to access** (own purchases, own uploads, public or openly licensed media) into an organised folder, verify it, and report what was and was not captured.
 
