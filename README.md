@@ -18,40 +18,7 @@ Then just ask, e.g. `Download every video on this page: <URL>`.
 
 > Use only for content you own or are licensed/permitted to save. It does not and will not bypass DRM, paywalls or logins. Respect each site's terms.
 
-## 2. How it works
-
-- Works with GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run shell commands.
-- Downloads **all** the material on the page: videos, PDFs, documents, text and external links.
-- Includes a small dependency-free CLI (`scripts/webdl.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
-- Covers many acquisition methods, including pages **with no download button** (player embeds, HLS/DASH manifest capture, referer/signed-URL handling, embedded PDF viewers, cloud-doc export, quiz screenshots).
-- Output defaults to `~/Downloads/<Name>/`; you can choose another folder.
-
-What the agent does:
-
-1. Enumerates every section/item once and saves it.
-2. Picks the cheapest working acquisition method per item (see [`references/strategies.md`](references/strategies.md)).
-3. Downloads sequentially and politely; stops if blocked.
-4. Verifies (ffprobe streams + duration, PDF signature, leftovers, count vs source).
-5. Writes `REPORT.md`: found / downloaded / verified / failed, durations, sizes, and a "Not captured" list.
-
-## 3. Install (manual)
-
-Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
-
-```bash
-git clone https://github.com/thamaraiselvam/video-downloader-ai-skill.git
-```
-
-Pick one:
-
-| Agent | Install |
-|---|---|
-| **Skill-format agents** (Copilot CLI, Claude Code, others) | copy/symlink the folder to your skills dir, e.g. `~/.claude/skills/video-downloader-ai-skill`, `~/.agents/skills/video-downloader-ai-skill`, or `<project>/.github/skills/video-downloader-ai-skill` |
-| **Gemini CLI** | add to `GEMINI.md`: `@/path/to/video-downloader-ai-skill/SKILL.md`, or paste `prompts/video-downloader-ai-skill.prompt.md` |
-| **Codex / AGENTS.md agents** | append `prompts/video-downloader-ai-skill.prompt.md` to `AGENTS.md` |
-| **ChatGPT / any chat UI** | paste `prompts/video-downloader-ai-skill.prompt.md` as the first message (works best with a shell/browser tool) |
-
-## 4. Use
+## 2. Use
 
 <p align="center"><img src="assets/usage-terminal.png" alt="Example agent session: download, verify and report" width="100%"></p>
 
@@ -92,6 +59,39 @@ python3 $S download --out "$OUT" --cookies-from-browser chrome
 python3 $S verify   --out "$OUT"
 python3 $S report   --out "$OUT"                                # -> REPORT.md
 ```
+
+## 3. How it works
+
+- Works with GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run shell commands.
+- Downloads **all** the material on the page: videos, PDFs, documents, text and external links.
+- Includes a small dependency-free CLI (`scripts/webdl.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
+- Covers many acquisition methods, including pages **with no download button** (player embeds, HLS/DASH manifest capture, referer/signed-URL handling, embedded PDF viewers, cloud-doc export, quiz screenshots).
+- Output defaults to `~/Downloads/<Name>/`; you can choose another folder.
+
+What the agent does:
+
+1. Enumerates every section/item once and saves it.
+2. Picks the cheapest working acquisition method per item (see [`references/strategies.md`](references/strategies.md)).
+3. Downloads sequentially and politely; stops if blocked.
+4. Verifies (ffprobe streams + duration, PDF signature, leftovers, count vs source).
+5. Writes `REPORT.md`: found / downloaded / verified / failed, durations, sizes, and a "Not captured" list.
+
+## 4. Install (manual)
+
+Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
+
+```bash
+git clone https://github.com/thamaraiselvam/video-downloader-ai-skill.git
+```
+
+Pick one:
+
+| Agent | Install |
+|---|---|
+| **Skill-format agents** (Copilot CLI, Claude Code, others) | copy/symlink the folder to your skills dir, e.g. `~/.claude/skills/video-downloader-ai-skill`, `~/.agents/skills/video-downloader-ai-skill`, or `<project>/.github/skills/video-downloader-ai-skill` |
+| **Gemini CLI** | add to `GEMINI.md`: `@/path/to/video-downloader-ai-skill/SKILL.md`, or paste `prompts/video-downloader-ai-skill.prompt.md` |
+| **Codex / AGENTS.md agents** | append `prompts/video-downloader-ai-skill.prompt.md` to `AGENTS.md` |
+| **ChatGPT / any chat UI** | paste `prompts/video-downloader-ai-skill.prompt.md` as the first message (works best with a shell/browser tool) |
 
 ## 5. Layout
 
