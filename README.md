@@ -1,8 +1,8 @@
-<p align="center"><img src="assets/cover-minimal.png" alt="video-downloader: download any video from any web page" width="100%"></p>
+<p align="center"><img src="assets/cover-minimal.png" alt="video-downloader-ai-skill: download any video from any web page" width="100%"></p>
 
-# video-downloader
+# video-downloader-ai-skill
 
-**Website: https://thamaraiselvam.github.io/video-downloader/**
+**Website: https://thamaraiselvam.github.io/video-downloader-ai-skill/**
 
 An installable, agent-agnostic skill/prompt that makes an AI coding agent download videos and related material from **any web page** - a single video, several videos on a page, a playlist or a channel - that you are entitled to access. It verifies everything and writes a full report.
 
@@ -11,7 +11,7 @@ An installable, agent-agnostic skill/prompt that makes an AI coding agent downlo
 Paste this into your AI agent (Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor...). It figures out where and how to install itself:
 
 ```
-Install the video-downloader skill. Read https://raw.githubusercontent.com/thamaraiselvam/video-downloader/main/INSTALL.md and follow it for this agent.
+Install the video-downloader-ai-skill skill. Read https://raw.githubusercontent.com/thamaraiselvam/video-downloader-ai-skill/main/INSTALL.md and follow it for this agent.
 ```
 
 Then just ask, e.g. `Download every video on this page: <URL>`.
@@ -39,17 +39,17 @@ What the agent does:
 Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
 
 ```bash
-git clone https://github.com/thamaraiselvam/video-downloader.git
+git clone https://github.com/thamaraiselvam/video-downloader-ai-skill.git
 ```
 
 Pick one:
 
 | Agent | Install |
 |---|---|
-| **Skill-format agents** (Copilot CLI, Claude Code, others) | copy/symlink the folder to your skills dir, e.g. `~/.claude/skills/video-downloader`, `~/.agents/skills/video-downloader`, or `<project>/.github/skills/video-downloader` |
-| **Gemini CLI** | add to `GEMINI.md`: `@/path/to/video-downloader/SKILL.md`, or paste `prompts/video-downloader.prompt.md` |
-| **Codex / AGENTS.md agents** | append `prompts/video-downloader.prompt.md` to `AGENTS.md` |
-| **ChatGPT / any chat UI** | paste `prompts/video-downloader.prompt.md` as the first message (works best with a shell/browser tool) |
+| **Skill-format agents** (Copilot CLI, Claude Code, others) | copy/symlink the folder to your skills dir, e.g. `~/.claude/skills/video-downloader-ai-skill`, `~/.agents/skills/video-downloader-ai-skill`, or `<project>/.github/skills/video-downloader-ai-skill` |
+| **Gemini CLI** | add to `GEMINI.md`: `@/path/to/video-downloader-ai-skill/SKILL.md`, or paste `prompts/video-downloader-ai-skill.prompt.md` |
+| **Codex / AGENTS.md agents** | append `prompts/video-downloader-ai-skill.prompt.md` to `AGENTS.md` |
+| **ChatGPT / any chat UI** | paste `prompts/video-downloader-ai-skill.prompt.md` as the first message (works best with a shell/browser tool) |
 
 ## 4. Use
 
@@ -97,7 +97,7 @@ python3 $S report   --out "$OUT"                                # -> REPORT.md
 
 ```
 SKILL.md                  skill entry point
-prompts/video-downloader.prompt.md   self-contained paste-in prompt
+prompts/video-downloader-ai-skill.prompt.md   self-contained paste-in prompt
 scripts/webdl.py      manifest downloader / verifier / reporter
 references/               strategies, discovery, report checklist
 ```

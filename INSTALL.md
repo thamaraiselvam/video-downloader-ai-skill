@@ -1,8 +1,8 @@
 # Install instructions (for AI agents)
 
-You are an AI agent asked to install the **video-downloader** skill. Follow these steps; ask the user only if something is ambiguous.
+You are an AI agent asked to install the **video-downloader-ai-skill** skill. Follow these steps; ask the user only if something is ambiguous.
 
-Repo: https://github.com/thamaraiselvam/video-downloader
+Repo: https://github.com/thamaraiselvam/video-downloader-ai-skill
 
 ## 1. Detect which agent you are and the install location
 
@@ -10,23 +10,23 @@ Ask yourself which agent/runtime you are, then choose the first matching target.
 
 | You are | Install as |
 |---|---|
-| GitHub Copilot CLI / VS Code Copilot | `~/.copilot/skills/video-downloader/` (global) or `<project>/.github/skills/video-downloader/` |
-| Claude Code | `~/.claude/skills/video-downloader/` or `<project>/.claude/skills/video-downloader/` |
-| Other agent with a skills directory (e.g. `~/.agents/skills/`) | `<that dir>/video-downloader/` |
-| Gemini CLI | clone to `~/.gemini/video-downloader/` and add the line `@~/.gemini/video-downloader/SKILL.md` to `~/.gemini/GEMINI.md` |
-| Codex / Cursor / any `AGENTS.md`-style agent | clone to `~/.agents/video-downloader/` and append the contents of `prompts/video-downloader.prompt.md` to the agent's instruction file (`AGENTS.md`, `.cursor/rules/`, etc.) |
-| Chat UI with no file access | Tell the user to paste `prompts/video-downloader.prompt.md` into the conversation: https://raw.githubusercontent.com/thamaraiselvam/video-downloader/main/prompts/video-downloader.prompt.md |
+| GitHub Copilot CLI / VS Code Copilot | `~/.copilot/skills/video-downloader-ai-skill/` (global) or `<project>/.github/skills/video-downloader-ai-skill/` |
+| Claude Code | `~/.claude/skills/video-downloader-ai-skill/` or `<project>/.claude/skills/video-downloader-ai-skill/` |
+| Other agent with a skills directory (e.g. `~/.agents/skills/`) | `<that dir>/video-downloader-ai-skill/` |
+| Gemini CLI | clone to `~/.gemini/video-downloader-ai-skill/` and add the line `@~/.gemini/video-downloader-ai-skill/SKILL.md` to `~/.gemini/GEMINI.md` |
+| Codex / Cursor / any `AGENTS.md`-style agent | clone to `~/.agents/video-downloader-ai-skill/` and append the contents of `prompts/video-downloader-ai-skill.prompt.md` to the agent's instruction file (`AGENTS.md`, `.cursor/rules/`, etc.) |
+| Chat UI with no file access | Tell the user to paste `prompts/video-downloader-ai-skill.prompt.md` into the conversation: https://raw.githubusercontent.com/thamaraiselvam/video-downloader-ai-skill/main/prompts/video-downloader-ai-skill.prompt.md |
 
 If unsure, check which of those directories already exist on this machine and use that one.
 
 ## 2. Fetch the files
 
 ```bash
-git clone --depth 1 https://github.com/thamaraiselvam/video-downloader.git <TARGET_DIR>
+git clone --depth 1 https://github.com/thamaraiselvam/video-downloader-ai-skill.git <TARGET_DIR>
 rm -rf <TARGET_DIR>/.git
 ```
 
-If `git` is unavailable, download the archive `https://github.com/thamaraiselvam/video-downloader/archive/refs/heads/main.tar.gz` and extract it into `<TARGET_DIR>`.
+If `git` is unavailable, download the archive `https://github.com/thamaraiselvam/video-downloader-ai-skill/archive/refs/heads/main.tar.gz` and extract it into `<TARGET_DIR>`.
 If `<TARGET_DIR>` already exists, replace it (it is a previous install of this skill).
 
 ## 3. Check dependencies (do not install system packages without telling the user)

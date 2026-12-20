@@ -22,4 +22,4 @@ PROCEDURE
 7. Write REPORT.md in the output folder: found / downloaded / verified / failed per kind, total duration and size, per-item table, and a "Not captured" list with reasons.
 8. Reply in <=8 lines: numbers first, folder path, gaps.
 
-Optional helper: if the file scripts/webdl.py from the video-downloader repo is available, use its init/add/download/verify/report commands (manifest-driven, resumable).
+Optional helper: if the file scripts/webdl.py from the video-downloader-ai-skill repo is available, use its init/add/download/verify/report commands (manifest-driven, resumable).

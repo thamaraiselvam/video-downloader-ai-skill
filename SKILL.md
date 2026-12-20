@@ -1,9 +1,9 @@
 ---
-name: video-downloader
+name: video-downloader-ai-skill
 description: Download any video from a web page - a single video, a page with several videos, a playlist or a channel - plus any PDFs, documents, text and external links on it, then verify everything and write a report. Use when the user asks to download/save/archive a video or videos, including pages with no download button.
 ---
 
-# video-downloader
+# video-downloader-ai-skill
 
 Save videos and related material from **any web page** (one video, several videos on a page, a playlist, a channel, a series) into an organised folder, verify it, and report what was and was not captured. Only for content the **user is entitled to access** (own purchases, own uploads, public or openly licensed media).
 

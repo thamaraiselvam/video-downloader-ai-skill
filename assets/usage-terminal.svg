@@ -4,7 +4,7 @@
     <rect width="1100" height="500" rx="18" fill="#161b22" stroke="#30363d" stroke-width="2"/>
     <path d="M0 18 a18 18 0 0 1 18 -18 h1064 a18 18 0 0 1 18 18 v38 h-1100 z" fill="#21262d"/>
     <circle cx="34" cy="28" r="8" fill="#ff5f56"/><circle cx="62" cy="28" r="8" fill="#ffbd2e"/><circle cx="90" cy="28" r="8" fill="#27c93f"/>
-    <text x="550" y="34" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="16" fill="#8b949e">agent - video-downloader</text>
+    <text x="550" y="34" text-anchor="middle" font-family="Menlo,Consolas,monospace" font-size="16" fill="#8b949e">agent - video-downloader-ai-skill</text>
     <g font-family="Menlo,Consolas,monospace" font-size="27">
       <text x="44" y="125" fill="#3fb950">&#10095;</text>
       <text x="82" y="125" fill="#e6edf3">Download every video on this page</text>
@@ -14,7 +14,7 @@
       <text x="44" y="335" fill="#e6edf3">&#10003; 12 videos  <tspan fill="#3fb950">verified</tspan> <tspan fill="#8b949e">(audio + video)</tspan></text>
       <text x="44" y="385" fill="#e6edf3">&#10003; REPORT.md  <tspan fill="#58a6ff">~/Downloads/My Videos</tspan></text>
     </g>
-    <text x="44" y="460" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="46" font-weight="800" fill="#f0f6fc">video-downloader</text>
+    <text x="44" y="460" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="46" font-weight="800" fill="#f0f6fc">video-downloader-ai-skill</text>
     <text x="520" y="458" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="26" fill="#8b949e">one prompt to install, any agent</text>
   </g>
 </svg>
