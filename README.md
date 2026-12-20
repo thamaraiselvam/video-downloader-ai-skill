@@ -1,9 +1,9 @@
-# media-grab
+# Download Any Video From Web Page
 
 An installable, agent-agnostic skill/prompt that makes an AI coding agent download **all** the material (videos, PDFs, documents, text, external links) from a course, playlist or content library you are entitled to access - then verify it and write a full report.
 
 - Works with GitHub Copilot CLI, Claude Code, Gemini CLI, Codex, Cursor, or any agent that can run shell commands.
-- Includes a small dependency-free CLI (`scripts/mediagrab.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
+- Includes a small dependency-free CLI (`scripts/webdl.py`) for a resumable, manifest-driven pipeline: `init -> add -> download -> verify -> report`.
 - Covers many acquisition methods, including pages **with no download button** (player embeds, HLS/DASH manifest capture, referer/signed-URL handling, embedded PDF viewers, cloud-doc export, quiz screenshots).
 - Output defaults to `~/Downloads/<Course Name>/`; you can choose another folder.
 
@@ -14,17 +14,17 @@ An installable, agent-agnostic skill/prompt that makes an AI coding agent downlo
 Requirements: `python3`, and ideally `yt-dlp` + `ffmpeg` (`brew install yt-dlp ffmpeg` or `pip install yt-dlp`). For login-gated pages, a browser-control tool the agent can use (browser-use, Playwright, Chrome DevTools MCP...).
 
 ```bash
-git clone https://github.com/thamaraiselvam/media-grab-skill.git
+git clone https://github.com/thamaraiselvam/download-any-video-from-web-page.git
 ```
 
 Pick one:
 
 | Agent | Install |
 |---|---|
-| **Skill-format agents** (Copilot CLI, Claude Code, others) | copy/symlink the folder to your skills dir, e.g. `~/.claude/skills/media-grab`, `~/.agents/skills/media-grab`, or `<project>/.github/skills/media-grab` |
-| **Gemini CLI** | add to `GEMINI.md`: `@/path/to/media-grab-skill/SKILL.md`, or paste `prompts/media-grab.prompt.md` |
-| **Codex / AGENTS.md agents** | append `prompts/media-grab.prompt.md` to `AGENTS.md` |
-| **ChatGPT / any chat UI** | paste `prompts/media-grab.prompt.md` as the first message (works best with a shell/browser tool) |
+| **Skill-format agents** (Copilot CLI, Claude Code, others) | copy/symlink the folder to your skills dir, e.g. `~/.claude/skills/download-any-video-from-web-page`, `~/.agents/skills/download-any-video-from-web-page`, or `<project>/.github/skills/download-any-video-from-web-page` |
+| **Gemini CLI** | add to `GEMINI.md`: `@/path/to/download-any-video-from-web-page/SKILL.md`, or paste `prompts/download-any-video-from-web-page.prompt.md` |
+| **Codex / AGENTS.md agents** | append `prompts/download-any-video-from-web-page.prompt.md` to `AGENTS.md` |
+| **ChatGPT / any chat UI** | paste `prompts/download-any-video-from-web-page.prompt.md` as the first message (works best with a shell/browser tool) |
 
 ## Use
 
@@ -48,7 +48,7 @@ If you don't give an output folder, the agent uses `~/Downloads/<Course Name>/` 
 ### CLI directly
 
 ```bash
-S=scripts/mediagrab.py
+S=scripts/webdl.py
 OUT=$(python3 $S init --name "My Course")                      # ~/Downloads/My Course
 python3 $S add --out "$OUT" --section "1. Intro" --title "1.1 Welcome" --kind video --url <video-or-embed-url> --referer <page-url> --minutes 5
 python3 $S add --out "$OUT" --section "1. Intro" --title "1.2 Slides"  --kind pdf   --url <pdf-url>
@@ -72,8 +72,8 @@ python3 $S report   --out "$OUT"                                # -> REPORT.md
 
 ```
 SKILL.md                  skill entry point
-prompts/media-grab.prompt.md   self-contained paste-in prompt
-scripts/mediagrab.py      manifest downloader / verifier / reporter
+prompts/download-any-video-from-web-page.prompt.md   self-contained paste-in prompt
+scripts/webdl.py      manifest downloader / verifier / reporter
 references/               strategies, discovery, report checklist
 ```
 

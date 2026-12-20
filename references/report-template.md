@@ -1,6 +1,6 @@
 # Report checklist
 
-`mediagrab.py report` produces `REPORT.md`. Before telling the user "done", confirm:
+`webdl.py report` produces `REPORT.md`. Before telling the user "done", confirm:
 
 - [ ] Items found on source == items in manifest (state both numbers)
 - [ ] Per kind: found / downloaded / verified / failed

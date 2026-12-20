@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""mediagrab - manifest-driven downloader, verifier and reporter.
+"""webdl - manifest-driven downloader, verifier and reporter.
 
 Stdlib only. External tools used when present: yt-dlp, ffmpeg/ffprobe.
 

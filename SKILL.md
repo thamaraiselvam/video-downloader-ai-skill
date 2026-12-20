@@ -1,9 +1,9 @@
 ---
-name: media-grab
+name: download-any-video-from-web-page
 description: Download all videos, PDFs, documents, text and external links from a course, playlist, lecture series or content library the user is entitled to access, then verify everything and write a full report. Use when the user asks to download/save/archive videos or learning material (including pages with no download button) into organised folders.
 ---
 
-# media-grab
+# download-any-video-from-web-page
 
 Archive content the **user is entitled to access** (own purchases, own uploads, public or openly licensed media) into an organised folder, verify it, and report what was and was not captured.
 
@@ -32,21 +32,21 @@ Examples of valid requests: "download this course", "save every PDF and video fr
 ## 2. Setup check
 
 ```bash
-python3 scripts/mediagrab.py --help
+python3 scripts/webdl.py --help
 command -v yt-dlp ffmpeg ffprobe   # install if missing: brew install yt-dlp ffmpeg | pip install yt-dlp
 ```
 
 ## 3. Workflow
 
-1. **Init** the folder + manifest: `python3 scripts/mediagrab.py init --name "<Course Name>" [--out DIR]`
+1. **Init** the folder + manifest: `python3 scripts/webdl.py init --name "<Course Name>" [--out DIR]`
 2. **Enumerate** every item (see `references/discovery.md`): sections, titles, order, and for each the media/file/link URLs plus the displayed duration. Walk *all* sections and pages, including collapsed/lazy-loaded ones. Save the raw enumeration to disk.
 3. **Register** each item with `add` (kind = `video | pdf | file | doc | text | link`). Use numbered names: section `"2. Topic"` -> folder `02 Topic`; title `"2.3 Lesson"` -> `2.3 Lesson.mp4`. Pass `--minutes` from the page's displayed duration to enable duration checks, and `--referer` when the host requires it.
 4. **Acquire URLs** that are not directly visible using the ladder in `references/strategies.md` (no download button? start there).
-5. **Download**: `python3 scripts/mediagrab.py download --out DIR [--only video pdf] [--cookies-from-browser chrome]`. Resumable: rerun to retry failures.
+5. **Download**: `python3 scripts/webdl.py download --out DIR [--only video pdf] [--cookies-from-browser chrome]`. Resumable: rerun to retry failures.
 6. **Quizzes / interactive pages**: screenshot each state and assemble a PDF (`references/strategies.md`, "Interactive content"). Do not submit answers unless the user asks; warn that clicking may alter their progress.
-7. **Verify**: `python3 scripts/mediagrab.py verify --out DIR` (ffprobe audio+video streams, duration vs expected, PDF magic bytes, no `.part` leftovers, HTML-pretending-to-be-PDF detection). Delete junk it flags and re-download.
+7. **Verify**: `python3 scripts/webdl.py verify --out DIR` (ffprobe audio+video streams, duration vs expected, PDF magic bytes, no `.part` leftovers, HTML-pretending-to-be-PDF detection). Delete junk it flags and re-download.
 8. **Re-count against the source**: compare the number of items found on the site with the manifest; list anything missing.
-9. **Report**: `python3 scripts/mediagrab.py report --out DIR` -> `DIR/REPORT.md` (found / downloaded / verified / failed per kind, total duration, size, per-item table, "Not captured" list). Give the user a short summary and the path.
+9. **Report**: `python3 scripts/webdl.py report --out DIR` -> `DIR/REPORT.md` (found / downloaded / verified / failed per kind, total duration, size, per-item table, "Not captured" list). Give the user a short summary and the path.
 
 ## 4. Output layout
 

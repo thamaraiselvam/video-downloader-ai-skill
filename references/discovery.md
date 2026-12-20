@@ -11,7 +11,7 @@ Spend site requests here, then work from disk.
    - text: main content container's `innerText`
    - links: every other `<a href>` outside the site's own navigation
    - interactive flags: quiz/exercise containers
-4. Classify each URL (`kind`) and register it with `mediagrab.py add`.
+4. Classify each URL (`kind`) and register it with `webdl.py add`.
 5. Count: `items on site == items in manifest`. Investigate any gap (hidden sections, locked/not-yet-released items, renamed layouts).
 
 DOM snippet (adapt selectors per site):

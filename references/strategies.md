@@ -1,12 +1,12 @@
 # Acquisition strategies (use in order; stop at the first that works)
 
-Goal: get a URL (or bytes) that `mediagrab.py download` or a CLI tool can fetch. Try cheap, quiet methods before heavy ones.
+Goal: get a URL (or bytes) that `webdl.py download` or a CLI tool can fetch. Try cheap, quiet methods before heavy ones.
 
 ## Video
 
 | # | Situation | Method |
 |---|---|---|
-| 1 | Link is on a public/supported site | `yt-dlp <url>` directly (`mediagrab add --kind video`). Check `yt-dlp --list-extractors` if unsure. |
+| 1 | Link is on a public/supported site | `yt-dlp <url>` directly (`webdl add --kind video`). Check `yt-dlp --list-extractors` if unsure. |
 | 2 | Needs login | `yt-dlp --cookies-from-browser chrome <url>` (user's own session). |
 | 3 | Embedded player (`<iframe>`, `<video>`) | Read the iframe `src` / `<video src>` / `<source src>` from the DOM and give *that* to yt-dlp with `--referer <page url>`. Embed hosts often check Referer/Origin. |
 | 4 | Page has JSON/oEmbed/config blob | Search page HTML and `<script>` tags for `.m3u8`, `.mpd`, `.mp4`, `"hls"`, `"progressive"`, `"sources"`. Fetch the config URL and pick the best rendition. |
@@ -44,7 +44,7 @@ ffprobe -v error -show_format '<url>'     # does the stream open?
 
 | Situation | Method |
 |---|---|
-| Direct `.pdf`/`.zip`/`.pptx` link | `mediagrab add --kind pdf|file`; host cookies via `--cookie` if needed. |
+| Direct `.pdf`/`.zip`/`.pptx` link | `webdl add --kind pdf|file`; host cookies via `--cookie` if needed. |
 | Embedded PDF viewer (`<embed>`, `<iframe src=viewer?file=...>`) | Decode the real file URL from the viewer's `file=` query parameter (URL-decode) and download that. |
 | "Attachment" link | Download, then check magic bytes: `%PDF` = PDF; `<!DOCTYPE`/`<html` = it was just a link or login page - delete it and treat as an external link. |
 | Cloud document link | Use the provider's export-as-PDF URL (e.g. `.../d/<id>/export?format=pdf`), `--kind doc`. Private docs require the user's session. |
